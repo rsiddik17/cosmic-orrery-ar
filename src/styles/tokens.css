@@ -1,0 +1,42 @@
+:root {
+  /* Surfaces — Translucent Obsidian Glass */
+  --bg-void: #07090D;
+  --surface-glass: rgba(11, 14, 20, 0.68);
+  --surface-glass-strong: rgba(11, 14, 20, 0.84);
+  --surface-pill: rgba(18, 22, 31, 0.72);
+  --surface-hover: rgba(244, 241, 234, 0.08);
+
+  /* Ink / Typography — Warm Observatory Ivory */
+  --ink-primary: #F4F1EA;
+  --ink-secondary: #B8B3A6;
+  --ink-muted: #7C786E;
+
+  /* Borders & Hairlines */
+  --border-hairline: rgba(244, 241, 234, 0.14);
+  --border-strong: rgba(244, 241, 234, 0.28);
+  --border-accent: rgba(229, 184, 105, 0.55);
+
+  /* Primary Accent — Solar Brass */
+  --accent-brass: #E5B869;
+  --accent-brass-soft: rgba(229, 184, 105, 0.16);
+  --accent-brass-ink: #120F08;
+
+  /* Semantic Status (Muted Scientific Hues) */
+  --status-locked: #6BBF8E;
+  --status-scanning: #E5B869;
+  --status-error: #D96B5C;
+
+  /* Blur & Radii (lighter 8px blur on mobile for 60fps WebGL compositing) */
+  --blur-glass: 8px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-pill: 9999px;
+
+  /* Typography & Motion */
+  --text-display: clamp(1.75rem, 4.5vw, 2.5rem);
+  --text-heading: clamp(1rem, 2.5vw, 1.2rem);
+  --text-body: 0.875rem;
+  --text-metric: 0.875rem;
+  --text-micro: 0.6875rem;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

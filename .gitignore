@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+.superpowers/
+.vitest/
+docs/
+.env*
+.DS_Store
+*.local
+npm-debug.log*

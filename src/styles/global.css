@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-void: #07090D;
+  --color-ivory: #F4F1EA;
+  --color-brass: #E5B869;
+  --color-sage: #6BBF8E;
+  --color-terracotta: #D96B5C;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  /* Tailwind v4 resets button cursor to default; restore pointer cursor on all interactive controls */
+  button:not(:disabled),
+  a[href],
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  /* Prevent Tailwind Preflight max-width: 100% from clipping MindAR's centered full-bleed <video> */
+  video {
+    max-width: none;
+    max-height: none;
+  }
+}
+
+.font-display {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: var(--text-display);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.font-telemetry {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: var(--text-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid var(--border-hairline);
+  contain: layout style paint;
+}
+
+.glass-panel-strong {
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid var(--border-hairline);
+  contain: layout style paint;
+}
+
+.glass-pill {
+  background: var(--surface-pill);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  contain: layout style paint;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --blur-glass: 12px;
+  }
+}
+
+.safe-top {
+  padding-top: max(14px, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars on horizontal planet strip while preserving touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Minimal 4-bar waveform animation for narration button */
+@keyframes wavePulse {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar {
+  transform-origin: center bottom;
+  animation: wavePulse 0.9s ease-in-out infinite;
+}
+
+.wave-bar:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.wave-bar:nth-child(3) {
+  animation-delay: 0.34s;
+}
+.wave-bar:nth-child(4) {
+  animation-delay: 0.52s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.15s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+}
